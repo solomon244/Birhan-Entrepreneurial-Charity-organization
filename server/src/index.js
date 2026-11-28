@@ -25,6 +25,7 @@ app.use(helmet());
 app.use(cors({ origin: origins.length ? origins : true }));
 app.use(express.json({ limit: '1mb' }));
 app.use(morgan(prod ? 'combined' : 'dev'));
+app.get('/', (_req, res) => res.json({ name: 'BECO API', status: 'ok', health: '/health' }));
 app.get('/health', (_req, res) => res.json({ ok: true, db: mongoose.connection.readyState === 1 }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 }));
 app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, message: { message: 'Too many sign-in attempts. Try again in 15 minutes.' } }));

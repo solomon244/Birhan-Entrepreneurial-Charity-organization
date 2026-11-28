@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const ok = (msg) => ({ errorMap: () => ({ message: msg }) });
+const ok = (msg) => ({ message: msg }); // works in zod 3 and 4
 
 // Membership applications follow bylaws Art. 8: over 18, accepts the bylaws, declares other civil society membership.
 export const applicationSchema = z.object({
