@@ -4,7 +4,7 @@ import { PageHeader } from './ui';
 import { compressImage } from '../compressImage';
 
 const fields: { key: string; label: string; hint?: string; image?: boolean }[] = [
-  { key: 'hero.image', label: 'Homepage photo 1', image: true, hint: 'Shown full width behind the headline. Use wide landscape photos of real BECO members or activities, at least 1600 px wide. Add up to three and the homepage rotates them. With none, the site shows sample illustrations.' },
+  { key: 'hero.image', label: 'Homepage photo 1', image: true, hint: 'Shown full width behind the headline. Use wide landscape photos of real BECO members or activities, at least 1600 px wide (2000 px is best). Photos are kept sharp, and only the left side behind the headline is darkened. Add up to three and the homepage rotates them. With none, the site shows sample illustrations.' },
   { key: 'hero.image2', label: 'Homepage photo 2', image: true },
   { key: 'hero.image3', label: 'Homepage photo 3', image: true },
   { key: 'contact.address', label: 'Office address', hint: 'Shown in the footer and on the Contact page.' },
@@ -24,7 +24,7 @@ export default function SiteSettings() {
   useEffect(() => { api.get('/site').then((r) => setV(r.data)).catch((e) => setMsg(errMsg(e))); }, []);
   const upload = async (key: string, file?: File) => {
     if (!file) return;
-    const fd = new FormData(); fd.append('file', await compressImage(file));
+    const fd = new FormData(); fd.append('file', await compressImage(file, 2000, 0.88)); // homepage photos stay sharp on large screens
     try { const r = await api.post('/admin/media', fd); setV((p) => ({ ...p, [key]: r.data.url })); } catch (e) { setMsg(errMsg(e)); }
   };
   const save = async (e: FormEvent) => {
