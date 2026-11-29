@@ -43,6 +43,16 @@ extra.post('/admin/media', requireAuth, requireRole('admin', 'editor'), upload.s
   } catch (e) { next(e); }
 });
 
+// Remove an uploaded file (frees database space). Cloudinary copies are removed too when configured.
+extra.delete('/admin/media/:id', requireAuth, requireRole('admin', 'editor'), async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: 'Invalid id' });
+    const m = await M.Media.findByIdAndDelete(req.params.id);
+    if (m?.publicId && process.env.CLOUDINARY_URL) { try { await cloudinary.uploader.destroy(m.publicId); } catch { /* ignore */ } }
+    res.status(204).end();
+  } catch (e) { next(e); }
+});
+
 // Public file serving for MongoDB-stored media. CORP must be cross-origin so the website (another domain) can show the images.
 extra.get('/media/:id', async (req, res, next) => {
   try {

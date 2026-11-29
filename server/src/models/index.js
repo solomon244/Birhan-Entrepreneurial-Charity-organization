@@ -53,6 +53,7 @@ export const SuccessStory = model('SuccessStory', content({ person: String }));
 export const Partner = model('Partner', content({ name: String, logo: String, url: String, confirmed: { type: Boolean, default: false } }));
 export const ImpactStatistic = model('ImpactStatistic', new Schema({ label: bi, value: Number, unit: String, verified: { type: Boolean, default: false }, published: { type: Boolean, default: false }, source: String }, opts));
 export const Resource = model('Resource', content({ fileUrl: String, kind: String }));
+export const GalleryPhoto = model('GalleryPhoto', content()); // community photos: title = caption, image = url
 export const ContactMessage = model('ContactMessage', new Schema({ name: String, email: String, subject: String, message: String, handled: { type: Boolean, default: false } }, opts));
 export const PartnershipInquiry = model('PartnershipInquiry', new Schema({ organization: String, type: String, contactName: String, email: String, message: String, handled: { type: Boolean, default: false } }, opts));
 export const NewsletterSubscriber = model('NewsletterSubscriber', new Schema({ email: { type: String, unique: true, lowercase: true } }, opts));

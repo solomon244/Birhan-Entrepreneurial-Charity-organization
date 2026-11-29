@@ -18,6 +18,7 @@ import { NewsDetail, NewsList } from './pages/News';
 import { SiteProvider } from './site';
 import StartupDetail from './pages/StartupDetail';
 import NotFound from './pages/NotFound';
+import Gallery from './pages/Gallery';
 import ErrorBoundary from './components/ErrorBoundary';
 
 // Admin and chart pages load only when visited, which keeps the public site fast.
@@ -41,6 +42,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             <Route path="news/:id" element={<NewsDetail />} />
             <Route path="startups" element={<Startups />} />
             <Route path="startups/:id" element={<StartupDetail />} />
+            <Route path="gallery" element={<Gallery />} />
             <Route path="events" element={<Events />} />
             <Route path="impact" element={<Impact />} />
             <Route path="resources" element={<Resources />} />

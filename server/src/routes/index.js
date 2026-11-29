@@ -127,6 +127,7 @@ router.use('/startups', crud(M.Startup, { searchFields: ['title.en', 'title.am',
 router.use('/entrepreneurs', crud(M.Entrepreneur));
 router.use('/events', crud(M.Event));
 router.use('/news', crud(M.NewsArticle));
+router.use('/gallery', crud(M.GalleryPhoto));
 router.use('/stories', crud(M.SuccessStory));
 router.use('/partners', crud(M.Partner, { publicFilter: { confirmed: true } }));
 router.use('/resources', crud(M.Resource));

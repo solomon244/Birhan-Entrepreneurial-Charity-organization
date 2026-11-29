@@ -46,7 +46,7 @@ export default function Layout() {
   const [menu, setMenu] = useState(false);
   useEffect(() => { setMenu(false); window.scrollTo(0, 0); }, [pathname]);
 
-  const about: Item[] = [['/about', t.nav.aboutUs], ['/impact', t.nav.impact], ['/news', t.nav.news]];
+  const about: Item[] = [['/about', t.nav.aboutUs], ['/impact', t.nav.impact], ['/gallery', t.nav.gallery], ['/news', t.nav.news]];
   const work: Item[] = [['/programs', t.nav.programs], ['/startups', t.nav.startups], ['/events', t.nav.events], ['/resources', t.nav.resources]];
   const plain: Item[] = [['/partnership', t.nav.partnership], ['/contact', t.nav.contact]];
   const linkCls = ({ isActive }: { isActive: boolean }) => `px-3 py-2 text-sm font-semibold hover:text-brand ${isActive ? 'text-brand' : ''}`;

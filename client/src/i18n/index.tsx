@@ -6,7 +6,7 @@ export type Lang = 'en' | 'am';
 const dict = {
   en: {
     brand: 'Birhan Entrepreneurial Charity Organization',
-    nav: { home: 'Home', about: 'About', aboutUs: 'About us', programs: 'Programs', membership: 'Membership', contact: 'Contact', startups: 'Startups', events: 'Events', impact: 'Impact', news: 'News', resources: 'Resources', partnership: 'Partnership', whatWeDo: 'What we do', menu: 'Menu', close: 'Close menu' },
+    nav: { home: 'Home', about: 'About', aboutUs: 'About us', programs: 'Programs', membership: 'Membership', contact: 'Contact', startups: 'Startups', events: 'Events', impact: 'Impact', news: 'News', resources: 'Resources', gallery: 'Gallery', partnership: 'Partnership', whatWeDo: 'What we do', menu: 'Menu', close: 'Close menu' },
     heroTitle: 'Empowering Entrepreneurs. Connecting Opportunities. Building Sustainable Businesses.',
     heroLine1: 'Empowering Entrepreneurs.', heroLine2: 'Connecting Opportunities. Building Sustainable Businesses.',
     heroChips: ['Nonprofit and member-based', 'Women and youth at the centre', 'Green economy focus'],
@@ -43,7 +43,7 @@ const dict = {
   },
   am: {
     brand: 'ብርሃን የሥራ ፈጣሪዎች በጎ አድራጎት ድርጅት',
-    nav: { home: 'መነሻ', about: 'ስለ እኛ', aboutUs: 'ስለ ድርጅቱ', programs: 'ፕሮግራሞች', membership: 'አባልነት', contact: 'አግኙን', startups: 'ጀማሪዎች', events: 'ዝግጅቶች', impact: 'ተጽዕኖ', news: 'ዜና', resources: 'ሰነዶች', partnership: 'አጋርነት', whatWeDo: 'የምንሰራው', menu: 'ምናሌ', close: 'ምናሌውን ዝጋ' },
+    nav: { home: 'መነሻ', about: 'ስለ እኛ', aboutUs: 'ስለ ድርጅቱ', programs: 'ፕሮግራሞች', membership: 'አባልነት', contact: 'አግኙን', startups: 'ጀማሪዎች', events: 'ዝግጅቶች', impact: 'ተጽዕኖ', news: 'ዜና', resources: 'ሰነዶች', gallery: 'ፎቶ ማህደር', partnership: 'አጋርነት', whatWeDo: 'የምንሰራው', menu: 'ምናሌ', close: 'ምናሌውን ዝጋ' },
     heroTitle: 'ሥራ ፈጣሪዎችን ማብቃት። ዕድሎችን ማገናኘት። ዘላቂ ንግዶችን መገንባት።',
     heroLine1: 'ሥራ ፈጣሪዎችን ማብቃት።', heroLine2: 'ዕድሎችን ማገናኘት። ዘላቂ ንግዶችን መገንባት።',
     heroChips: ['ለትርፍ ያልቆመ፣ አባልነት ላይ የተመሰረተ', 'ሴቶችና ወጣቶችን ማዕከል ያደረገ', 'በግሪን ኢኮኖሚ ላይ ያተኮረ'],

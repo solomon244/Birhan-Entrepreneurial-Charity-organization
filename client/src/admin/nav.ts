@@ -1,4 +1,4 @@
-import { BarChart3, CalendarDays, ClipboardCheck, FileText, Handshake, History, Inbox, LayoutDashboard, Lightbulb, Mail, Newspaper, Quote, Rocket, Settings, ShieldCheck, Users } from 'lucide-react';
+import { BarChart3, Images, CalendarDays, ClipboardCheck, FileText, Handshake, History, Inbox, LayoutDashboard, Lightbulb, Mail, Newspaper, Quote, Rocket, Settings, ShieldCheck, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { resources } from './config';
 import type { User } from './auth';
@@ -18,7 +18,7 @@ export const navGroups: NavGroup[] = [
     { to: '/admin/applications', label: 'Applications', icon: ClipboardCheck, roles: ['admin', 'membership_officer'], badge: 'pendingApplications' },
     res('members', Users),
   ] },
-  { title: 'Website content', items: [res('programs', Rocket), res('startups', Lightbulb), res('events', CalendarDays), res('news', Newspaper), res('stories', Quote), res('resources', FileText)] },
+  { title: 'Website content', items: [res('programs', Rocket), res('startups', Lightbulb), res('events', CalendarDays), res('news', Newspaper), res('stories', Quote), res('gallery', Images), res('resources', FileText)] },
   { title: 'Impact and partners', items: [res('impact', BarChart3), res('partners', Handshake)] },
   { title: 'Inbox', items: [res('contact', Mail, 'unhandledMessages'), res('partnership', Inbox, 'unhandledPartnerships')] },
   { title: 'Administration', items: [

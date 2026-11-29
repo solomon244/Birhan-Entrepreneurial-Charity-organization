@@ -12,6 +12,7 @@ import Users from './Users';
 import Activity from './Activity';
 import SiteSettings from './SiteSettings';
 import Account from './Account';
+import GalleryAdmin from './GalleryAdmin';
 
 function ResourcePage() {
   const { key } = useParams();
@@ -35,6 +36,7 @@ function Gate() {
           <Route path="users" element={user.role === 'super_admin' ? <Users /> : <Navigate to="/admin" replace />} />
           <Route path="site" element={<SiteSettings />} />
           <Route path="account" element={<Account />} />
+          <Route path="gallery" element={<GalleryAdmin />} />
           <Route path="activity" element={<Activity />} />
           <Route path=":key" element={<ResourcePage />} />
         </Route>

@@ -174,16 +174,19 @@ export function ServiceCards() {
 
 const GALLERY_SAMPLES = ['/sample/hero-1.svg', '/sample/hero-4.svg', '/sample/hero-2.svg', '/sample/hero-5.svg', '/sample/hero-3.svg'];
 export function CommunityGallery() {
-  const { t } = useLang();
-  const { items } = useList('/events', { limit: 20 });
-  const real: string[] = items.flatMap((e: any) => e.gallery ?? []).filter(Boolean).slice(0, 5);
-  const imgs = real.length ? real : GALLERY_SAMPLES; // sample illustrations until real event photos are added in Admin > Events
+  const { t, lang } = useLang();
+  const photos = useList('/gallery', { limit: 5 });
+  const events = useList('/events', { limit: 20 });
+  const fromGallery = photos.items.filter((p: any) => p.image).map((p: any) => ({ src: p.image as string, alt: L(p.title, lang) }));
+  const fromEvents = events.items.flatMap((e: any) => e.gallery ?? []).filter(Boolean).map((src: string) => ({ src, alt: '' }));
+  const real = (fromGallery.length ? fromGallery : fromEvents).slice(0, 5);
+  const imgs = real.length ? real : GALLERY_SAMPLES.map((src) => ({ src, alt: '' })); // sample illustrations until real photos are added in Admin > Gallery
   return (
     <section className="bg-navy py-16 text-white">
       <div className="mx-auto max-w-6xl px-5">
-        <h2 className="text-3xl font-extrabold">{t.galleryTitle}</h2>
+        <div className="flex items-end justify-between gap-4"><h2 className="text-3xl font-extrabold">{t.galleryTitle}</h2>{fromGallery.length > 0 && <Link to="/gallery" className="shrink-0 font-semibold text-amber underline">{t.seeAll}</Link>}</div>
         <div className="mt-8 grid gap-4 md:grid-cols-6">
-          {imgs.map((src, i) => <img key={src + i} src={src} alt="" loading="lazy" className={`w-full rounded-lg object-cover ${i < 2 ? 'md:col-span-3 aspect-[4/3]' : 'md:col-span-2 aspect-[4/3]'}`} />)}
+          {imgs.map((im, i) => <img key={im.src + i} src={im.src} alt={im.alt} loading="lazy" className={`w-full rounded-lg object-cover aspect-[4/3] ${imgs.length >= 5 ? (i < 2 ? 'md:col-span-3' : 'md:col-span-2') : 'md:col-span-2'}`} />)}
         </div>
       </div>
     </section>
